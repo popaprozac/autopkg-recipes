@@ -10,6 +10,10 @@
 	<dict>
 		<key>NAME</key>
 		<string>OpenClaw</string>
+		<key>GITHUB_REPO</key>
+		<string>openclaw/openclaw</string>
+		<key>ASSET_REGEX</key>
+		<string>^OpenClaw-[\d.]+\.dmg$</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>1.0.0</string>
@@ -18,23 +22,19 @@
 		<dict>
 			<key>Arguments</key>
 			<dict>
-				<key>re_pattern</key>
-				<string>releases/tag/v([\d.]+)</string>
-				<key>result_output_var_name</key>
-				<string>version</string>
-				<key>url</key>
-				<string>https://github.com/openclaw/openclaw/releases/latest</string>
+				<key>asset_regex</key>
+				<string>%ASSET_REGEX%</string>
+				<key>github_repo</key>
+				<string>%GITHUB_REPO%</string>
 			</dict>
 			<key>Processor</key>
-			<string>URLTextSearcher</string>
+			<string>GitHubReleasesInfoProvider</string>
 		</dict>
 		<dict>
 			<key>Arguments</key>
 			<dict>
 				<key>filename</key>
 				<string>%NAME%-%version%.dmg</string>
-				<key>url</key>
-				<string>https://github.com/openclaw/openclaw/releases/download/v%version%/OpenClaw-%version%.dmg</string>
 			</dict>
 			<key>Processor</key>
 			<string>URLDownloader</string>
